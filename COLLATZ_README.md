@@ -3,6 +3,11 @@
 This repository accompanies **The Collatz Corridor: Logarithmic Critical
 Corridors and Record Excursions in the Shortcut Collatz Map**.
 
+The reader-facing Markdown manuscript is available as
+[`collatz_logarithmic_corridor.md`](collatz_logarithmic_corridor.md). It
+contains the Section 8B explanation in-line, so readers do not need to consult
+an external extension file.
+
 The paper does **not** prove the Collatz conjecture. It proves that the class
 of positive integers that remain permanently on the noncrossing side of the
 critical valuation line has natural density zero, with an explicit power
@@ -46,19 +51,36 @@ The paper establishes two complementary restrictions.
    about permanently noncrossing divergent candidates—not a proof that the
    set of all possible Collatz counterexamples is empty.
 
-2. **Logarithmic-corridor exclusion.** There is an explicit constant
+2. **Logarithmic-corridor exclusion.** The original single-block argument has
+   the method threshold \(c_*=0.035856760034048669\ldots\). A global average
+   over all distinct sliding blocks improves this to
 
    \[
-   c_*=0.035856760034048669\ldots
+   c_{**}=\frac1{H_2(\log_3 2)}-1
+   =0.052680858607971387\ldots .
    \]
 
-   such that no positive orbit can satisfy
+   The first dynamic harmonic-packing estimate for injective trajectories gives
+   method threshold
+
+   \[
+   c_{\max}=\frac1{H_2(\log_3 2)}-\frac{237}{2816}
+   =0.9685189267897896\ldots .
+   \]
+
+   Conditional on that trajectory-specific packing estimate, no positive orbit
+   can satisfy
 
    \[
    -c\log_2(j+1)-B\le S_j\le0
    \]
 
-   for every \(j\ge1\), whenever \(B\ge0\) and \(0\le c<c_*\).
+   for every \(j\ge1\), whenever \(B\ge0\) and \(0\le c<c_{\max}\).
+
+   Both endpoints are excluded. The value \(c_{\max}\) is a ceiling of this
+   particular counting-and-packing method, not a claimed dynamical threshold;
+   the packing estimate itself remains an explicit hypothesis in the formal
+   interface.
 
 Together these results say that a smallest divergent counterexample, if one
 exists in this reduction, must be both exceptionally rare and structurally
@@ -86,7 +108,7 @@ The paper also proves or derives:
 - the correct shortcut-time indexing inside accelerated valuation blocks;
 - a polynomial state-size bound for orbits confined to a logarithmic corridor;
 - a factor-complexity lower bound and binary-entropy upper bound yielding the
-  corridor threshold \(c_*\);
+  thresholds \(c_{**}\) and \(c_{\max}\);
 - a low-factor-entropy extension that excludes zero-entropy parity sequences
   from every fixed logarithmic corridor;
 - a record-minimum normal form for surviving noncrossing paths;
@@ -151,7 +173,12 @@ python3 collatz_counterexample_scanner.py \
 
 The corridor statistics are search filters: they rank unusual finite
 trajectories but cannot certify that an unresolved trajectory is a
-counterexample.
+counterexample. The default logarithmic coefficient is the paper's improved
+`c__ = 0.05268085860797145`; use `--corridor-c` to override it. The proved
+elementary harmonic baseline is `a_H = 1/9`, giving threshold
+`0.9415697475...`. Reports may also include the sharper `a_H = 237/2816`
+and method ceiling `c_max = 0.9685189267897896`, but those are conditional
+diagnostic targets.
 
 ## Status
 
@@ -174,4 +201,3 @@ The rigorous conclusion is:
    Arithmetica* **30** (1976), 241–252.
 4. T. Tao, “Almost all orbits of the Collatz map attain almost bounded values,”
    *Forum of Mathematics, Pi* **10** (2022), e12.
-
